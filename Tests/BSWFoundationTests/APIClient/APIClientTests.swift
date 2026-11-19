@@ -3,6 +3,7 @@
 //
 #if canImport(Testing)
 import Testing
+import DependenciesTestSupport
 import BSWFoundation
 import Foundation
 import HTTPTypes
@@ -10,6 +11,7 @@ import HTTPTypes
 import FoundationNetworking
 #endif
 
+@Suite(.dependency(\.bswNetwork, .live))
 actor APIClientTests {
 
     var sut: APIClient

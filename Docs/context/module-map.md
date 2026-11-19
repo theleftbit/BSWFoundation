@@ -10,6 +10,7 @@
 - `Router` builds `URLRequest` values and applies user agent, headers and encoding.
 - `Request` wraps a typed endpoint, decoder and response validator.
 - `MockNetworkFetcher` supports tests by returning configured data/status and capturing outgoing requests.
+- `NetworkClient` supplies live or test default transports through `DependencyValues.bswNetwork`; explicit initializer injection takes precedence.
 
 ## Persistence
 

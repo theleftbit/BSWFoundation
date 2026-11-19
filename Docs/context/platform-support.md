@@ -4,6 +4,8 @@
 
 Persistence dependency overrides use native Swift `swift-dependencies` on Apple and Skip/Android. Both platforms have in-memory test clients; live storage continues to use the platform-specific defaults and keychain implementations. See [persistence](../features/persistence.md) for namespace and type-support differences.
 
+Networking exposes the same scoped `bswNetwork` transport factory across platforms. Its live implementation retains the platform's existing URLSession support and session delegate behavior. An explicit or scoped custom fetcher is required where URLSession is unavailable; the test/preview fallback never uses live networking. See [APIClient](../features/api-client.md).
+
 ## Apple Platforms
 
 The package declares iOS, tvOS, macOS, Mac Catalyst and watchOS support in `Package.swift`. The dependency condition also includes visionOS for Apple-only dependencies, but `visionOS` is not currently listed as a minimum package platform. Apple OS-only functionality is guarded with `#if os(anyAppleOS)` or framework availability checks.

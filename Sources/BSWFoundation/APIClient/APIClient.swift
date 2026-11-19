@@ -4,6 +4,7 @@
 //
 import Foundation
 import HTTPTypes
+import Dependencies
 
 /// A `Decodable` placeholder for endpoints that return no meaningful response body.
 public struct VoidResponse: Decodable, Hashable, Sendable {}
@@ -65,10 +66,15 @@ open class APIClient: Identifiable, @unchecked Sendable {
     /// Initializes the `APIClient`
     /// - Parameters:
     ///   - environment: The `Environment` to attack.
-    ///   - networkFetcher: The `APIClientNetworkFetcher` that will perform the network requests. If nil is passed, a `URLSession`-backed fetcher with a `.default` configuration will be used on platforms where `URLSession` is available.
+    ///   - networkFetcher: The transport for network requests. An explicit fetcher takes precedence;
+    ///     otherwise a transport is captured from `DependencyValues.bswNetwork` at initialization.
+    ///     Its live value uses an environment-specific URLSession where available.
     public init(environment: Environment, networkFetcher: APIClientNetworkFetcher? = nil) {
         self.router = Router(environment: environment)
-        self.networkFetcher = networkFetcher ?? APIClient.makeDefaultNetworkFetcher(environment: environment)
+        self.networkFetcher = networkFetcher ?? {
+            @Dependency(\.bswNetwork) var network
+            return network.makeFetcher(environment)
+        }()
     }
 
     /// Sends a `Request` over the network, validates the response, parses it's contents and returns them.
