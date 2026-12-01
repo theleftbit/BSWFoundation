@@ -6,7 +6,6 @@ import Testing
 struct ProgressObserverTests {
     
     @Test(.timeLimit(.minutes(1)))
-    @MainActor
     func progressObserving() async {
         var sut: ProgressObserver!
         weak var weakSUT: ProgressObserver?
