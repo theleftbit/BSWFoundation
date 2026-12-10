@@ -14,32 +14,31 @@ public typealias HTTPHeaders = [String: String]
 
 // MARK: - Endpoint
 
-/**
- Protocol used to describe what is needed
- in order to send REST API requests.
-*/
-public protocol Endpoint: Sendable {
-    
-    /// The path for the request
-    var path: String { get }
-    
-    /// The HTTPMethod for the request
-    var method: HTTPMethod { get }
-    
-    /// Optional parameters for the request
-    var parameters: [String: Any]? { get }
-    
-    /// How the parameters should be encoded
-    var parameterEncoding: HTTPParameterEncoding { get }
-    
-    /// The HTTP headers to be sent
-    var httpHeaderFields: HTTPHeaders? { get }
+extension APIClient {
+    /// Describes what is needed to send REST API requests through an ``APIClient``.
+    public protocol Endpoint: Sendable {
 
-    /// How long before the request is timed out
-    var timeoutInterval: TimeInterval? { get }
-    
-    /// A file to upload
-    var fileToUpload: URL? { get }
+        /// The path for the request
+        var path: String { get }
+
+        /// The HTTPMethod for the request
+        var method: HTTPMethod { get }
+
+        /// Optional parameters for the request
+        var parameters: [String: Any]? { get }
+
+        /// How the parameters should be encoded
+        var parameterEncoding: HTTPParameterEncoding { get }
+
+        /// The HTTP headers to be sent
+        var httpHeaderFields: HTTPHeaders? { get }
+
+        /// How long before the request is timed out
+        var timeoutInterval: TimeInterval? { get }
+
+        /// A file to upload
+        var fileToUpload: URL? { get }
+    }
 }
 
 public enum HTTPMethod: String, Sendable {
@@ -51,8 +50,8 @@ public enum HTTPParameterEncoding: Sendable {
     case json
 }
 
-///  This is the default implementation for Endpoint 
-extension Endpoint {
+/// Default implementations for ``APIClient/Endpoint``.
+extension APIClient.Endpoint {
     public var method: HTTPMethod {
         return .GET
     }

@@ -7,7 +7,7 @@ import Foundation
 /// Full-suite tests are courtesy of our good friends of HTTPBin
 
 enum HTTPBin {
-    enum Hosts: Environment {
+    enum Hosts: APIClient.Environment {
         case production
         case development
 
@@ -24,7 +24,7 @@ enum HTTPBin {
         }
     }
 
-    enum API: Endpoint {
+    enum API: APIClient.Endpoint {
         case ip
         case orderPizza
         case upload(fileURL: URL)
@@ -88,7 +88,7 @@ enum HTTPBin {
     }
 }
 
-enum BSWEnvironment: Environment {
+enum BSWEnvironment: APIClient.Environment {
     case production
     case staging
 
@@ -112,7 +112,7 @@ enum BSWEnvironment: Environment {
 }
 
 enum Giphy {
-    enum Hosts: Environment {
+    enum Hosts: APIClient.Environment {
         case production
 
         var baseURL: URL {
@@ -123,7 +123,7 @@ enum Giphy {
         }
     }
 
-    enum API: Endpoint {
+    enum API: APIClient.Endpoint {
         case trending
         case search(String)
 
