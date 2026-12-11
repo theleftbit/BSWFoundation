@@ -5,8 +5,8 @@
 `Sources/BSWFoundation/APIClient/` contains REST client primitives:
 
 - `APIClient` performs requests through an injected `APIClientNetworkFetcher`.
-- `Endpoint` describes method, path, parameters, headers, encoding, timeouts and file uploads.
-- `Environment` owns the base URL and insecure-connection policy.
+- `APIClient.Endpoint` describes method, path, parameters, headers, encoding, timeouts and file uploads.
+- `APIClient.Environment` owns the base URL and insecure-connection policy.
 - `Router` builds `URLRequest` values and applies user agent, headers and encoding.
 - `Request` wraps a typed endpoint, decoder and response validator.
 - `MockNetworkFetcher` supports tests by returning configured data/status and capturing outgoing requests.

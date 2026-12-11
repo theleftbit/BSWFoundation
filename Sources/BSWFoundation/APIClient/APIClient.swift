@@ -33,7 +33,7 @@ public extension APIClientDelegate {
     @MainActor func apiClientDidReceiveError(_ error: Error, forRequest atPath: String, apiClientID: APIClient.ID) async { }
 }
 
-/// This type allows you to simplify the communications with HTTP servers using the `Environment` protocol and `Request` type.
+/// This type allows you to simplify the communications with HTTP servers using the ``APIClient/Environment`` protocol and ``APIClient/Request`` type.
 open class APIClient: Identifiable, @unchecked Sendable {
 
     #if os(Android)
